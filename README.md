@@ -26,6 +26,10 @@ test set (n = 377). A static HTML calculator is deployed publicly via GitHub Pag
 
 Nevyžaduje instalaci — funguje v libovolném prohlížeči.
 
+**Webová dokumentace:** [ricredi.github.io/afib-risk-strocze/docs/](https://ricredi.github.io/afib-risk-strocze/docs/)
+— rozcestník všech dokumentů z `docs/tacr/`, dostupný i z menu „Dokumentace“ na kalkulačce.
+Stránky generuje `web/generate_docs.py` (spouští se automaticky při nasazení).
+
 ---
 
 ## Quickstart
@@ -60,6 +64,7 @@ afib-risk-strocze/
 │
 ├── web/                       HTML kalkulačka (GitHub Pages)
 │   ├── index.html
+│   ├── docs/                  AUTO-GENERATED — webová dokumentace, spustit web/generate_docs.py
 │   ├── assets/scorecard.js    AUTO-GENERATED — spustit web/generate_scorecard_js.py
 │   └── assets/style.css
 │

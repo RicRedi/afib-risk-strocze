@@ -11,12 +11,31 @@
 
 <!-- ═══════════════════════════════════════════════════════════ HEADER ══ -->
 <header>
-  <div class="container header-inner">
+  <div class="container container-wide header-inner">
     <div class="header-icon" aria-hidden="true">♥</div>
-    <div>
+    <div class="header-title">
       <h1>Kalkulátor rizika záchytu FiS</h1>
       <p class="subtitle">Po ischemické CMP / TIA &nbsp;·&nbsp; Kohorta STROCZE &nbsp;·&nbsp; VUT Brno</p>
     </div>
+    <!-- NAV:START -->
+    <nav class="site-nav" aria-label="Hlavní navigace">
+      <a href="index.html" class="active">Kalkulačka</a>
+      <details class="nav-dd">
+        <summary>Dokumentace</summary>
+        <div class="nav-menu">
+        <a href="docs/index.html">Přehled dokumentace</a>
+        <hr>
+        <a href="docs/uzivatelska_prirucka.html">Uživatelská příručka</a>
+        <a href="docs/technicka_dokumentace.html">Technická dokumentace</a>
+        <a href="docs/programatorska_dokumentace.html">Programátorská dokumentace</a>
+        <a href="docs/analyza_funkcionalnich_pozadavku.html">Analýza funkčních požadavků</a>
+        <a href="docs/overeni_funkcnosti.html">Ověření funkčnosti</a>
+        <hr>
+        <a href="https://github.com/RicRedi/afib-risk-strocze" target="_blank" rel="noopener">GitHub repozitář ↗</a>
+        </div>
+      </details>
+    </nav>
+    <!-- NAV:END -->
   </div>
 </header>
 
@@ -292,6 +311,8 @@
       <span>Richard Ředina &mdash; <a href="mailto:195715@vut.cz">195715@vut.cz</a> (VUT Brno)</span>
     </div>
     <div class="footer-meta">
+      <a href="docs/index.html">Dokumentace</a>
+      <span>&middot;</span>
       <a href="https://github.com/RicRedi/afib-risk-strocze" target="_blank" rel="noopener">GitHub repozitář</a>
       <span>&middot;</span>
       <span>Kohorta STROCZE &middot; MDT Brno</span>
@@ -371,6 +392,14 @@
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
+
+  /* Close the documentation dropdown on outside click / Esc */
+  (function () {
+    var dd = document.querySelector('.nav-dd');
+    if (!dd) return;
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) dd.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dd.open = false; });
+  })();
 
   /* Allow Enter key to trigger calculation */
   document.getElementById('cha').addEventListener('keydown', function(e) {
